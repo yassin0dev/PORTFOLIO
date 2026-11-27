@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Les projets réalisés par Yassine Wederni : portfolio, boutique, appli d'étude IA et application CRUD.">
+  <meta name="theme-color" content="#07060f">
+  <title>Réalisations - Yassine Wederni</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Écran de chargement -->
+  <div class="chargement" id="chargement" aria-hidden="true">
+    <div class="chargement-contenu">
+      <div class="chargement-logo"><span class="degrade-texte">YW</span></div>
+      <div class="chargement-barre"><div class="chargement-remplissage"></div></div>
+      <p class="chargement-texte">Chargement <span></span><span></span><span></span></p>
+    </div>
+  </div>
+
+  <!-- Fond animé -->
+  <div class="fond-anime" aria-hidden="true">
+    <div class="tache tache-1"></div>
+    <div class="tache tache-2"></div>
+    <div class="tache tache-3"></div>
+  </div>
+
+  <header class="entete" id="top">
+    <div class="conteneur entete-contenu">
+      <a class="logo" href="index.html"><h2 class="apparait retard-1">Yassine<span class="degrade-texte">Web</span></h2></a>
+      <button class="menu-bouton" id="menu-bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="realisations.html" class="actif" aria-current="page">Réalisations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="preferences">
+        <button class="preference-bouton" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
+        <select class="language-select" id="language-select" aria-label="Select language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <div class="titre-page apparait">
+      <h1><span class="degrade-texte">Réalisations</span></h1>
+      <p>Mes projets : ce que j'ai construit, pourquoi et avec quels outils.</p>
+    </div>
+
+    <!-- TODO : vérifie les technologies et les dates, ajoute des liens si tes projets sont en ligne -->
+    <div class="section grille">
+        <article class="carte apparait retard-1">
+          <div class="carte-image"><img src="images/projet-portfolio.svg" alt="Illustration d'une fenêtre de site web avec titre, texte et trois blocs colorés" width="640" height="360"></div>
+          <div class="carte-corps">
+            <h3>Portfolio personnel</h3>
+            <div class="details">
+              <p><strong>Contexte :</strong> Projet de cours de développement web.</p>
+              <p><strong>Objectif :</strong> Présenter mon profil, mes compétences et mes projets.</p>
+              <p><strong>Mon rôle :</strong> Conception, design et code en entier.</p>
+            </div>
+            <ul class="badges"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <p>Date : 2026</p>
+          </div>
+        </article>
+        <article class="carte apparait retard-2">
+          <div class="carte-image"><img src="images/projet-boutique.svg" alt="Illustration d'une boutique en ligne avec trois produits et boutons" width="640" height="360"></div>
+          <div class="carte-corps">
+            <h3>Boutique e-commerce</h3>
+            <div class="details">
+              <p><strong>Contexte :</strong> Projet personnel pour apprendre.</p>
+              <p><strong>Objectif :</strong> Créer une boutique en ligne avec un catalogue de produits.</p>
+              <p><strong>Mon rôle :</strong> Conception de l'interface et développement.</p>
+            </div>
+            <ul class="badges"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <p>Date : 2026</p>
+          </div>
+        </article>
+        <article class="carte apparait retard-1">
+          <div class="carte-image"><img src="images/projet-etude-ia.svg" alt="Illustration d'une conversation avec une intelligence artificielle" width="640" height="360"></div>
+          <div class="carte-corps">
+            <h3>To Do List</h3>
+            <div class="details">
+              <p><strong>Contexte :</strong> Besoin d'une application simple pour organiser les tâches quotidiennes.</p>
+              <p><strong>Objectif :</strong> Faciliter la gestion des tâches, suivre leur progression et améliorer la productivité.</p>
+              <p><strong>Mon rôle :</strong> Concevoir et développer une interface web intuitive permettant d'ajouter, modifier, supprimer et marquer les tâches comme terminées.</p>
+            </div>
+            <ul class="badges"><li>React</li><li>Tailwind</li></ul>
+            <p>Date : 2026</p>
+          </div>
+        </article>
+        <article class="carte apparait retard-2">
+          <div class="carte-image"><img src="images/projet-crud.svg" alt="Illustration d'un tableau de données avec boutons pour modifier et supprimer" width="640" height="360"></div>
+          <div class="carte-corps">
+            <h3>Application CRUD</h3>
+            <div class="details">
+              <p><strong>Contexte :</strong> Projet pour apprendre la gestion de données.</p>
+              <p><strong>Objectif :</strong> Créer, lire, modifier et supprimer des éléments dans une liste.</p>
+              <p><strong>Mon rôle :</strong> Conception et développement.</p>
+            </div>
+            <ul class="badges"><li>JavaScript</li><li>React</li></ul>
+            <p>Date : 2026</p>
+          </div>
+        </article>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-contenu">
+      <p>&copy; 2026 Yassine Wederni</p>
+      <!-- TODO : remplace ces liens par tes vrais profils -->
+      <ul>
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#top">Retour en haut</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

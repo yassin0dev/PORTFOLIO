@@ -1,0 +1,1388 @@
+/* ==========================================================
+   PORTFOLIO DE YASSINE WEDERNI - style.css
+   Style : dark moderne, dégradés, verre dépoli, animations douces
+
+   Plan du fichier :
+   1.  Variables (couleurs, polices, espaces)
+   2.  Base (reset, texte, titres)
+   3.  Fond animé
+   4.  Écran de chargement
+   5.  En-tête et menu
+   6.  Boutons
+   7.  Panneaux, cartes et badges
+   8.  Page d'accueil
+   9.  Compétences et parcours
+   10. Réalisations
+   11. Formulaire de contact
+   12. Pied de page
+   13. Animations d'apparition
+   14. Responsive (media queries)
+   ========================================================== */
+
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  --fond: #07060f;
+  --fond-2: #0e0c1f;
+  --verre: rgba(255, 255, 255, 0.05);
+  --bordure: rgba(255, 255, 255, 0.1);
+
+  --texte: #f2f1ff;
+  --texte-doux: #a9a6cc;
+
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --rose: #f472b6;
+  --erreur: #fb7185;
+
+  --degrade: linear-gradient(135deg, var(--violet), var(--cyan));
+
+  --police-titre: 'Sora', sans-serif;
+  --police-texte: 'Inter', sans-serif;
+
+  --espace-section: clamp(80px, 11vw, 140px);
+  --rayon: 20px;
+
+  color-scheme: dark; /* champs de formulaire en thème sombre */
+}
+
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--police-texte);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--texte);
+  background-color: var(--fond);
+  overflow-x: clip;
+
+  /* Flexbox : le pied de page reste toujours en bas */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+p {
+  color: var(--texte-doux);
+}
+
+a {
+  color: var(--cyan);
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--rose);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Texte avec dégradé animé */
+.degrade-texte {
+  background-image: linear-gradient(90deg, var(--violet), var(--cyan), var(--rose), var(--violet));
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: defile-degrade 6s linear infinite;
+}
+
+@keyframes defile-degrade {
+  to {
+    background-position: 250% center;
+  }
+}
+
+/* Espace entre les sections */
+.section {
+  margin-top: var(--espace-section);
+}
+
+/* Titre de page (pages intérieures) */
+.titre-page {
+  padding-top: clamp(56px, 8vw, 96px);
+}
+
+.titre-page p {
+  max-width: 560px;
+  margin-top: 16px;
+  font-size: 1.2rem;
+}
+
+/* Titre de section avec petit texte d'introduction */
+.titre-section {
+  margin-bottom: 40px;
+}
+
+.titre-section p {
+  max-width: 560px;
+}
+
+/* Focus visible pour la navigation au clavier */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. FOND ANIMÉ ---------- */
+/* Trois grosses taches de couleur floues qui flottent derrière le site */
+.fond-anime {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tache {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+
+.tache-1 {
+  top: -10%;
+  left: -8%;
+  width: 480px;
+  height: 480px;
+  background-color: var(--violet);
+  animation: flotte 18s ease-in-out infinite;
+}
+
+.tache-2 {
+  top: 35%;
+  right: -10%;
+  width: 420px;
+  height: 420px;
+  background-color: var(--cyan);
+  animation: flotte 22s ease-in-out infinite reverse;
+}
+
+.tache-3 {
+  bottom: -12%;
+  left: 25%;
+  width: 380px;
+  height: 380px;
+  background-color: var(--rose);
+  opacity: 0.2;
+  animation: flotte 26s ease-in-out infinite;
+}
+
+@keyframes flotte {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, 50px) scale(1.15);
+  }
+}
+
+
+/* ---------- 4. ÉCRAN DE CHARGEMENT ---------- */
+.chargement {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fond);
+  transition: opacity 0.6s, visibility 0.6s;
+  /* Sécurité : si le JavaScript ne marche pas, l'écran disparaît seul après 4 s */
+  animation: secours 0.6s 4s forwards;
+}
+
+/* Classe ajoutée par le JavaScript quand la page est prête */
+.chargement.termine {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes secours {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.chargement-contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Logo rond avec un anneau coloré qui tourne */
+header .entete-contenu .logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+header .entete-contenu .logo h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+.chargement-logo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: var(--fond-2);
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.chargement-logo::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(var(--violet), var(--cyan), var(--rose), var(--violet));
+  animation: tourne 1.6s linear infinite;
+}
+
+@keyframes tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Barre de progression */
+.chargement-barre {
+  width: 200px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background-color: var(--bordure);
+}
+
+.chargement-remplissage {
+  width: 100%;
+  height: 100%;
+  background: var(--degrade);
+  transform-origin: left;
+  animation: remplit 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes remplit {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Texte "Chargement" avec trois points qui rebondissent */
+.chargement-texte {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.chargement-texte span {
+  width: 5px;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background-color: var(--cyan);
+  animation: rebondit 1s ease-in-out infinite;
+}
+
+.chargement-texte span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.chargement-texte span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes rebondit {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+/* ---------- 5. EN-TÊTE ET MENU ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(7, 6, 15, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete-contenu {
+  display: flex;
+  height: 70px;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.logo-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--degrade);
+  color: var(--fond);
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: transform 0.3s;
+}
+
+.logo:hover {
+  color: var(--texte);
+}
+
+.logo:hover .logo-icone {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.menu ul {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+
+.menu a {
+  position: relative;
+  display: block;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+  text-decoration: none;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.menu a:hover {
+  color: var(--texte);
+  background-color: var(--verre);
+}
+
+/* Le lien de la page en cours est mis en évidence */
+.menu a.actif {
+  color: var(--texte);
+  background-color: rgba(139, 92, 246, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.5);
+}
+
+/* Bouton hamburger (caché sur ordinateur) : trois barres qui deviennent une croix */
+.menu-bouton {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background-color: var(--verre);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.menu-bouton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-bouton span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--texte);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-bouton[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-bouton[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-bouton[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ---------- 6. BOUTONS ---------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fond);
+  background-image: var(--degrade);
+  background-size: 200% auto;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s, background-position 0.5s;
+}
+
+.bouton:hover {
+  color: var(--fond);
+  background-position: right center;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45);
+}
+
+/* Bouton transparent avec bordure */
+.bouton-contour {
+  color: var(--texte);
+  background-image: none;
+  border-color: var(--bordure);
+  background-color: var(--verre);
+}
+
+.bouton-contour:hover {
+  color: var(--texte);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+
+/* ---------- 7. PANNEAUX, CARTES ET BADGES ---------- */
+/* Panneau en "verre dépoli" */
+.panneau {
+  padding: 32px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background-color: var(--verre);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Grille de cartes (CSS Grid) : les colonnes s'adaptent à la largeur */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background-color: var(--verre);
+  transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+/* Lueur qui suit la souris (--x et --y sont mis à jour par le JavaScript) */
+.carte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgba(139, 92, 246, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.carte:hover {
+  transform: translateY(-8px);
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+.carte:hover::before {
+  opacity: 1;
+}
+
+.carte-image {
+  overflow: hidden;
+}
+
+.carte-image img {
+  width: 100%;
+  transition: transform 0.6s;
+}
+
+.carte:hover .carte-image img {
+  transform: scale(1.07);
+}
+
+.carte-corps {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 24px;
+}
+
+.carte-corps .bouton {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.98rem;
+}
+
+.details strong {
+  color: var(--texte);
+}
+
+/* Petites étiquettes arrondies */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.badges li {
+  padding: 6px 16px;
+  border: 1px solid var(--bordure);
+  border-radius: 99px;
+  background-color: var(--verre);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texte);
+  transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
+}
+
+.badges li:hover {
+  border-color: var(--cyan);
+  background-color: rgba(34, 211, 238, 0.1);
+  transform: translateY(-2px);
+}
+
+
+/* ---------- 8. PAGE D'ACCUEIL ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 56px;
+  padding-top: clamp(48px, 8vw, 100px);
+}
+
+.hero-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 420px;
+  gap: 24px;
+}
+
+.hero-texte p {
+  max-width: 540px;
+}
+
+/* Pastille "disponible" avec un point qui pulse */
+.disponible {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 1px solid var(--bordure);
+  border-radius: 99px;
+  background-color: var(--verre);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texte);
+}
+
+.disponible::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+  }
+}
+
+.slogan {
+  font-family: var(--police-titre);
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-weight: 500;
+  color: var(--texte);
+}
+
+/* Colonne de droite : avatar + étiquettes flottantes */
+.hero-visuel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 320px;
+  gap: 28px;
+  padding: 24px;
+
+}
+
+.hero .hero-texte h1{
+  font-size:45px;
+}
+
+.avatar-cadre {
+  position: relative;
+  isolation: isolate;
+  width: 260px;
+  height: 260px;
+}
+
+/* Anneau de couleur qui tourne autour de la photo */
+.avatar-cadre::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(var(--violet), var(--cyan), var(--rose), var(--violet));
+  animation: tourne 6s linear infinite;
+}
+
+/* Halo lumineux derrière la photo */
+.avatar-cadre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 50%;
+  background: var(--degrade);
+  filter: blur(50px);
+  opacity: 0.5;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border: 6px solid var(--fond);
+  border-radius: 50%;
+  background-color: var(--fond-2);
+}
+
+/* Étiquettes qui flottent autour de la photo */
+.puce-flottante {
+  position: absolute;
+  padding: 8px 18px;
+  border: 1px solid var(--bordure);
+  border-radius: 99px;
+  background-color: rgba(14, 12, 31, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texte);
+  animation: monte-descend 5s ease-in-out infinite;
+}
+
+.puce-1 {
+  top: 10px;
+  left: 0;
+}
+
+.puce-2 {
+  top: 60px;
+  right: 0;
+  animation-delay: 1.2s;
+}
+
+.puce-3 {
+  bottom: 90px;
+  left: 4px;
+  animation-delay: 2.4s;
+}
+
+.puce-4 {
+  bottom: 40px;
+  right: 10px;
+  animation-delay: 3.4s;
+}
+
+@keyframes monte-descend {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.plaque {
+  padding: 10px 22px;
+  border: 1px solid var(--bordure);
+  border-radius: 99px;
+  background-color: var(--verre);
+  font-size: 0.95rem;
+}
+
+/* Bandeau d'outils qui défile en continu */
+.defilement {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.defilement-piste {
+  display: flex;
+  width: max-content;
+  animation: defile-piste 28s linear infinite;
+}
+
+.defilement-groupe {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.defilement-groupe span {
+  padding: 12px 28px;
+  border: 1px solid var(--bordure);
+  border-radius: 99px;
+  background-color: var(--verre);
+  font-family: var(--police-titre);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+@keyframes defile-piste {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.hero{padding-top:50px}
+/* Grand bandeau d'appel à l'action */
+.bandeau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(40px, 7vw, 80px) 24px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 28px;
+  background-image: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(34, 211, 238, 0.1));
+  text-align: center;
+}
+
+.bandeau p {
+  max-width: 480px;
+}
+
+
+/* ---------- 9. COMPÉTENCES ET PARCOURS ---------- */
+.liste-competences {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  list-style: none;
+}
+
+.competence-ligne {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--texte);
+}
+
+.competence-ligne span:last-child {
+  color: var(--cyan);
+}
+
+/* Barre de progression : la piste + la partie remplie */
+.barre {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.barre-remplie {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--degrade);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
+}
+
+/* Largeur de chaque niveau (pas de style dans le HTML) */
+.niveau-30 { width: 30%; }
+.niveau-65 { width: 65%; }
+.niveau-70 { width: 70%; }
+.niveau-75 { width: 75%; }
+.niveau-85 { width: 85%; }
+.niveau-90 { width: 90%; }
+
+/* Avec JavaScript : les barres démarrent vides puis se remplissent à l'apparition */
+.js .barre-remplie {
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+}
+
+.js .visible .niveau-30 { width: 30%; }
+.js .visible .niveau-65 { width: 65%; }
+.js .visible .niveau-70 { width: 70%; }
+.js .visible .niveau-75 { width: 75%; }
+.js .visible .niveau-85 { width: 85%; }
+.js .visible .niveau-90 { width: 90%; }
+
+/* Deux colonnes qui passent l'une sous l'autre sur petit écran */
+.deux-colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.deux-colonnes > * {
+  flex: 1 1 320px;
+}
+
+.liste-simple {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  color: var(--texte);
+}
+
+.liste-simple li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.liste-simple li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--degrade);
+}
+
+/* Frise chronologique : une ligne verticale et un point lumineux par étape */
+.parcours {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-left: 40px;
+  list-style: none;
+}
+
+.parcours::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(var(--violet), var(--cyan), transparent);
+}
+
+.parcours li {
+  position: relative;
+}
+
+.parcours li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -40px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--degrade);
+  box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.2), 0 0 18px var(--violet);
+}
+
+.parcours .date {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.parcours h3 {
+  margin: 4px 0 6px;
+}
+
+
+/* ---------- 10. RÉALISATIONS ---------- */
+/* Les cartes de réalisations utilisent .grille et .carte (section 7) */
+
+
+/* ---------- 11. FORMULAIRE DE CONTACT ---------- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px;
+  gap: 8px;
+}
+
+.champ label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  padding: 14px 16px;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.04);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  color: var(--texte);
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  outline: none;
+  border-color: var(--violet);
+  background-color: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25);
+}
+
+.champ textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.champ select option {
+  background-color: var(--fond-2);
+  color: var(--texte);
+}
+
+/* Message d'erreur sous le champ */
+.erreur {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: var(--erreur);
+}
+
+.champ.invalide input,
+.champ.invalide select,
+.champ.invalide textarea {
+  border-color: var(--erreur);
+}
+
+/* Message de confirmation (caché tant que l'attribut hidden est présent) */
+.succes {
+  padding: 16px 20px;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  border-radius: 14px;
+  background-color: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  animation: apparition-simple 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes apparition-simple {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  list-style: none;
+}
+
+.coordonnees li {
+  display: flex;
+  flex-direction: column;
+}
+
+.etiquette-info {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.coordonnees a,
+.coordonnees strong {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.coordonnees strong {
+  color: var(--texte);
+}
+
+
+/* ---------- 12. PIED DE PAGE ---------- */
+.pied {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--espace-section);
+  padding: 36px 0;
+  border-top: 1px solid var(--bordure);
+  background-color: rgba(7, 6, 15, 0.7);
+}
+
+.pied-contenu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.pied ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  list-style: none;
+}
+
+.pied a {
+  color: var(--texte-doux);
+  text-decoration: none;
+}
+
+.pied a:hover {
+  color: var(--cyan);
+}
+
+
+/* ---------- 13. ANIMATIONS D'APPARITION ---------- */
+/* Les éléments "apparait" sont cachés puis révélés par le JavaScript
+   quand ils entrent dans l'écran (classe "visible"). */
+.js .apparait {
+  opacity: 0;
+}
+
+.js .apparait.visible {
+  opacity: 1;
+  animation: monte 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* Petits délais pour que les éléments arrivent l'un après l'autre */
+.retard-1 { animation-delay: 0.1s !important; }
+.retard-2 { animation-delay: 0.2s !important; }
+.retard-3 { animation-delay: 0.3s !important; }
+.retard-4 { animation-delay: 0.4s !important; }
+
+
+/* ---------- 14. RESPONSIVE ---------- */
+
+/* Tablette : le menu devient un bouton hamburger */
+@media (max-width: 900px) {
+  .menu-bouton {
+    display: flex;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 16px 24px 24px;
+    border-bottom: 1px solid var(--bordure);
+    background-color: #0b0919;
+  }
+
+  /* La classe "ouvert" est ajoutée par le JavaScript */
+  .menu.ouvert {
+    display: block;
+    animation: apparition-simple 0.35s ease-out;
+  }
+
+  .menu ul {
+    flex-direction: column;
+  }
+
+  .menu a {
+    padding: 14px 18px;
+    font-size: 1.05rem;
+  }
+
+  .hero {
+    gap: 24px;
+  }
+
+  .tache {
+    opacity: 0.25;
+  }
+}
+
+/* Mobile : espaces et tailles réduits */
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .conteneur {
+    padding: 0 20px;
+  }
+
+  .panneau {
+    padding: 22px;
+  }
+
+  .grille {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar-cadre {
+    width: 220px;
+    height: 220px;
+  }
+
+  .logo-texte {
+    display: none;
+  }
+}
+
+/* Respect des personnes qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .apparait {
+    opacity: 1;
+  }
+}
+
+
+/* THEME AND LANGUAGE CONTROLS */
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.preference-bouton,
+.language-select {
+  min-width: 42px;
+  height: 40px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--verre);
+  color: var(--texte);
+  font: 600 0.9rem var(--police-texte);
+  cursor: pointer;
+}
+.preference-bouton {
+  width: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.language-select { padding: 0 9px; }
+.language-select option { background: var(--fond-2); color: var(--texte); }
+.preference-bouton:hover,
+.language-select:hover { border-color: var(--violet); }
+
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="light"] body {
+  --fond: #f7f7fc;
+  --fond-2: #ffffff;
+  --verre: rgba(255, 255, 255, 0.78);
+  --bordure: rgba(35, 31, 68, 0.13);
+  --texte: #17152b;
+  --texte-doux: #625f78;
+  background-color: var(--fond);
+}
+html[data-theme="light"] .entete,
+html[data-theme="light"] .pied { background-color: rgba(247, 247, 252, 0.88); }
+html[data-theme="light"] .menu { background-color: #ffffff; }
+html[data-theme="light"] .menu-bouton:hover,
+html[data-theme="light"] .bouton-contour:hover { background-color: rgba(35, 31, 68, 0.07); }
+html[data-theme="light"] .carte:hover { box-shadow: 0 24px 50px rgba(35, 31, 68, 0.12); }
+html[data-theme="light"] .champ input,
+html[data-theme="light"] .champ select,
+html[data-theme="light"] .champ textarea { background-color: rgba(255, 255, 255, 0.9); }
+html[data-theme="light"] .champ input:focus,
+html[data-theme="light"] .champ select:focus,
+html[data-theme="light"] .champ textarea:focus { background-color: #ffffff; }
+html[data-theme="light"] .champ select option { background-color: #ffffff; color: #17152b; }
+html[data-theme="light"] .barre { background-color: rgba(35, 31, 68, 0.1); }
+html[data-theme="light"] .bouton { color: #ffffff; }
+html[data-theme="light"] .bouton-contour { color: var(--texte); }
+
+@media (max-width: 900px) {
+  .entete-contenu { gap: 10px; }
+  .preferences { margin-left: auto; margin-right: 8px; }
+}
+@media (max-width: 600px) {
+  .preference-bouton, .language-select { height: 36px; }
+  .preference-bouton { width: 36px; min-width: 36px; }
+  .language-select { min-width: 42px; padding: 0 5px; }
+}
+
+
+/* Light theme: floating skill labels */
+html[data-theme="light"] .puce-flottante {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #17152b;
+  border-color: rgba(35, 31, 68, 0.16);
+  box-shadow: 0 8px 24px rgba(35, 31, 68, 0.10);
+}
+
+html[data-theme="light"] .plaque {
+  color: #17152b;
+  background-color: rgba(255, 255, 255, 0.78);
+}
+
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .preferences {
+  direction: ltr;
+}
+
+html[dir="rtl"] .hero,
+html[dir="rtl"] .hero-texte,
+html[dir="rtl"] .badges {
+  direction: rtl;
+}
