@@ -9,135 +9,137 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
 
-  <!-- Écran de chargement -->
-  <div class="chargement" id="chargement" aria-hidden="true">
-    <div class="chargement-contenu">
-      <div class="chargement-logo"><span class="degrade-texte">YW</span></div>
-      <div class="chargement-barre"><div class="chargement-remplissage"></div></div>
-      <p class="chargement-texte">Chargement <span></span><span></span><span></span></p>
+  <!-- Loading screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo"><span class="gradient-text">YW</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Chargement <span></span><span></span><span></span></p>
     </div>
   </div>
 
-  <!-- Fond animé -->
-  <div class="fond-anime" aria-hidden="true">
-    <div class="tache tache-1"></div>
-    <div class="tache tache-2"></div>
-    <div class="tache tache-3"></div>
+  <!-- Animated background -->
+  <div class="animated-background" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <header class="entete" id="top">
-    <div class="conteneur entete-contenu">
-      <a class="logo" href="index.html"><h2 class="apparait retard-1">Yassine<span class="degrade-texte">Web</span></h2></a>
-      <button class="menu-bouton" id="menu-bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><h2 class="reveal delay-1">Yassine<span class="gradient-text">Web</span></h2></a>
       <nav class="menu" id="menu" aria-label="Navigation principale">
         <ul>
-          <li><a href="index.html" class="actif" aria-current="page">Accueil</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
           <li><a href="competences.html">Compétences</a></li>
           <li><a href="realisations.html">Réalisations</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <div class="preferences">
-        <button class="preference-bouton" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
-        <select class="language-select" id="language-select" aria-label="Select language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-          <option value="ar">AR</option>
-        </select>
+      <div class="header-actions">
+        <div class="preferences">
+          <button class="preference-button" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
+          <select class="language-select" id="language-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+        <button class="menu-button" id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="conteneur">
+  <main class="container">
 
     <section class="hero">
-      <div class="hero-texte">
-        <p class="disponible apparait">Disponible pour des projets et des stages</p>
-        <h1 class="apparait retard-1"><span class="degrade-texte">Yassine Wederni</span></h1>
-        <p class="slogan apparait retard-2">Étudiant en informatique, développeur front-end passionné.</p>
-        <p class="apparait retard-3">
+      <div class="hero-text">
+        <p class="availability reveal">Disponible pour des projets et des stages</p>
+        <h1 class="reveal delay-1"><span class="gradient-text">Yassine Wederni</span></h1>
+        <p class="tagline reveal delay-2">Étudiant en informatique, développeur front-end passionné.</p>
+        <p class="reveal delay-3">
           Je suis Yassine, étudiant en informatique en Tunisie.
           Je me suis formé seul au développement web avec HTML, CSS, JavaScript et React.
           J'aime créer des interfaces claires, rapides et élégantes.
           Je cherche des projets et un stage pour continuer à progresser.
         </p>
-        <div class="boutons apparait retard-4">
-          <a class="bouton" href="contact.html">Me contacter</a>
-          <a class="bouton bouton-contour" href="realisations.html">Voir mes projets</a>
+        <div class="buttons reveal delay-4">
+          <a class="button" href="contact.html">Me contacter</a>
+          <a class="button button-outline" href="realisations.html">Voir mes projets</a>
         </div>
       </div>
 
-      <div class="hero-visuel apparait retard-2">
-        <div class="avatar-cadre">
+      <div class="hero-visual reveal delay-2">
+        <div class="avatar-frame">
           <img class="avatar" src="images/avatar.png" alt="Portrait de Yassine Wederni, lunettes rondes, cheveux bouclés" width="260" height="260">
         </div>
-        <span class="puce-flottante puce-1">HTML</span>
-        <span class="puce-flottante puce-2">CSS</span>
-        <span class="puce-flottante puce-3">JavaScript</span>
-        <span class="puce-flottante puce-4">React</span>
-        <p class="plaque">Médenine, Tunisie</p>
+        <span class="floating-chip chip-1">HTML</span>
+        <span class="floating-chip chip-2">CSS</span>
+        <span class="floating-chip chip-3">JavaScript</span>
+        <span class="floating-chip chip-4">React</span>
+        <p class="location-tag">Médenine, Tunisie</p>
       </div>
     </section>
 
-    <div class="section defilement apparait">
-      <div class="defilement-piste">
-        <div class="defilement-groupe"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Tailwind CSS</span><span>React</span></div>
-        <div class="defilement-groupe" aria-hidden="true"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Tailwind CSS</span><span>React</span></div>
+    <div class="section marquee reveal">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Tailwind CSS</span><span>React</span></div>
+        <div class="marquee-group" aria-hidden="true"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Tailwind CSS</span><span>React</span></div>
       </div>
     </div>
 
     <section class="section">
-      <div class="titre-section apparait">
+      <div class="section-title reveal">
         <h2>Dernières réalisations</h2>
         <p>Un aperçu de ce que j'ai construit ces derniers mois.</p>
       </div>
-      <div class="grille">
-        <article class="carte apparait retard-1">
-          <div class="carte-image"><img src="images/projet-portfolio.svg" alt="Illustration d'une fenêtre de site web avec titre, texte et trois blocs colorés" width="640" height="360"></div>
-          <div class="carte-corps">
+      <div class="grid">
+        <article class="card reveal delay-1">
+          <div class="card-image"><img src="images/projet-portfolio.svg" alt="Illustration d'une fenêtre de site web avec titre, texte et trois blocs colorés" width="640" height="360"></div>
+          <div class="card-body">
             <h3>Portfolio personnel</h3>
             <p>Mon site vitrine, conçu en HTML, CSS et JavaScript.</p>
-            <a class="bouton bouton-contour" href="realisations.html">Voir le projet</a>
+            <a class="button button-outline" href="realisations.html">Voir le projet</a>
           </div>
         </article>
-        <article class="carte apparait retard-2">
-          <div class="carte-image"><img src="images/projet-boutique.svg" alt="Illustration d'une boutique en ligne avec trois produits et boutons" width="640" height="360"></div>
-          <div class="carte-corps">
+        <article class="card reveal delay-2">
+          <div class="card-image"><img src="images/projet-boutique.svg" alt="Illustration d'une boutique en ligne avec trois produits et boutons" width="640" height="360"></div>
+          <div class="card-body">
             <h3>Boutique e-commerce</h3>
             <p>Une boutique en ligne avec un catalogue de produits.</p>
-            <a class="bouton bouton-contour" href="realisations.html">Voir le projet</a>
+            <a class="button button-outline" href="realisations.html">Voir le projet</a>
           </div>
         </article>
-        <article class="carte apparait retard-3">
-          <div class="carte-image"><img src="images/projet-etude-ia.svg" alt="Illustration d'une conversation avec une intelligence artificielle" width="640" height="360"></div>
-          <div class="carte-corps">
+        <article class="card reveal delay-3">
+          <div class="card-image"><img src="images/projet-etude-ia.svg" alt="Illustration d'une conversation avec une intelligence artificielle" width="640" height="360"></div>
+          <div class="card-body">
             <h3>To Do List</h3>
             <p>Une application qui permet d'organiser les tâches et de suivre les objectifs quotidiens.</p>
-            <a class="bouton bouton-contour" href="realisations.html">Voir le projet</a>
+            <a class="button button-outline" href="realisations.html">Voir le projet</a>
           </div>
         </article>
       </div>
     </section>
 
     <section class="section">
-      <div class="bandeau apparait">
+      <div class="cta-banner reveal">
         <h2>Un projet en tête ?</h2>
         <p>Parlons-en. Je réponds à tous les messages.</p>
-        <a class="bouton" href="contact.html">Me contacter</a>
+        <a class="button" href="contact.html">Me contacter</a>
       </div>
     </section>
   </main>
 
-  <footer class="pied">
-    <div class="conteneur pied-contenu">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <p>&copy; 2026 Yassine Wederni</p>
-      <!-- TODO : remplace ces liens par tes vrais profils -->
+      <!-- TODO: replace these links with your real profiles -->
       <ul>
         <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>

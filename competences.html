@@ -9,96 +9,98 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
 
-  <!-- Écran de chargement -->
-  <div class="chargement" id="chargement" aria-hidden="true">
-    <div class="chargement-contenu">
-      <div class="chargement-logo"><span class="degrade-texte">YW</span></div>
-      <div class="chargement-barre"><div class="chargement-remplissage"></div></div>
-      <p class="chargement-texte">Chargement <span></span><span></span><span></span></p>
+  <!-- Loading screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo"><span class="gradient-text">YW</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Chargement <span></span><span></span><span></span></p>
     </div>
   </div>
 
-  <!-- Fond animé -->
-  <div class="fond-anime" aria-hidden="true">
-    <div class="tache tache-1"></div>
-    <div class="tache tache-2"></div>
-    <div class="tache tache-3"></div>
+  <!-- Animated background -->
+  <div class="animated-background" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <header class="entete" id="top">
-    <div class="conteneur entete-contenu">
-      <a class="logo" href="index.html"><h2 class="apparait retard-1">Yassine<span class="degrade-texte">Web</span></h2></a>
-      <button class="menu-bouton" id="menu-bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><h2 class="reveal delay-1">Yassine<span class="gradient-text">Web</span></h2></a>
       <nav class="menu" id="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="index.html">Accueil</a></li>
-          <li><a href="competences.html" class="actif" aria-current="page">Compétences</a></li>
+          <li><a href="competences.html" class="active" aria-current="page">Compétences</a></li>
           <li><a href="realisations.html">Réalisations</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <div class="preferences">
-        <button class="preference-bouton" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
-        <select class="language-select" id="language-select" aria-label="Select language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-          <option value="ar">AR</option>
-        </select>
+      <div class="header-actions">
+        <div class="preferences">
+          <button class="preference-button" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
+          <select class="language-select" id="language-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+        <button class="menu-button" id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="conteneur">
+  <main class="container">
 
-    <div class="titre-page apparait">
-      <h1><span class="degrade-texte">Compétences &amp; Parcours</span></h1>
+    <div class="page-title reveal">
+      <h1><span class="gradient-text">Compétences &amp; Parcours</span></h1>
       <p>Ce que je sais faire, les langues que je parle et le chemin que j'ai suivi.</p>
     </div>
 
     <section class="section">
-      <div class="titre-section apparait">
+      <div class="section-title reveal">
         <h2>Compétences techniques</h2>
       </div>
-      <div class="panneau apparait">
-        <!-- TODO : ajuste les pourcentages selon ton vrai niveau -->
-        <ul class="liste-competences">
+      <div class="panel reveal">
+        <!-- TODO: adjust the percentages to your real level -->
+        <ul class="skill-list">
           <li>
-            <div class="competence-ligne"><span>HTML</span><span>90%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-90"></div></div>
+            <div class="skill-row"><span>HTML</span><span>90%</span></div>
+            <div class="bar"><div class="bar-fill level-90"></div></div>
           </li>
           <li>
-            <div class="competence-ligne"><span>CSS</span><span>85%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-85"></div></div>
+            <div class="skill-row"><span>CSS</span><span>85%</span></div>
+            <div class="bar"><div class="bar-fill level-85"></div></div>
           </li>
           <li>
-            <div class="competence-ligne"><span>JavaScript</span><span>75%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-75"></div></div>
+            <div class="skill-row"><span>JavaScript</span><span>75%</span></div>
+            <div class="bar"><div class="bar-fill level-75"></div></div>
           </li>
           <li>
-            <div class="competence-ligne"><span>Tailwind CSS</span><span>70%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-70"></div></div>
+            <div class="skill-row"><span>Tailwind CSS</span><span>70%</span></div>
+            <div class="bar"><div class="bar-fill level-70"></div></div>
           </li>
           <li>
-            <div class="competence-ligne"><span>React</span><span>65%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-65"></div></div>
+            <div class="skill-row"><span>React</span><span>65%</span></div>
+            <div class="bar"><div class="bar-fill level-65"></div></div>
           </li>
         </ul>
       </div>
     </section>
 
-    <div class="section deux-colonnes">
-      <section class="apparait">
-        <div class="titre-section">
+    <div class="section two-columns">
+      <section class="reveal">
+        <div class="section-title">
           <h2>Compétences transversales</h2>
         </div>
-        <div class="panneau">
-          <ul class="liste-simple">
+        <div class="panel">
+          <ul class="simple-list">
             <li>Autonomie : je me suis formé seul</li>
             <li>Travail en équipe</li>
             <li>Résolution de problèmes</li>
@@ -106,23 +108,23 @@
           </ul>
         </div>
       </section>
-      <section class="apparait retard-2">
-        <div class="titre-section">
+      <section class="reveal delay-2">
+        <div class="section-title">
           <h2>Langues parlées</h2>
         </div>
-        <div class="panneau">
-          <ul class="liste-competences">
+        <div class="panel">
+          <ul class="skill-list">
           <li>
-            <div class="competence-ligne"><span>Français (B1)</span><span>70%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-70"></div></div>
+            <div class="skill-row"><span>Français (B1)</span><span>70%</span></div>
+            <div class="bar"><div class="bar-fill level-70"></div></div>
           </li>
           <li>
-            <div class="competence-ligne"><span>Anglais (B1)</span><span>70%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-70"></div></div>
+            <div class="skill-row"><span>Anglais (B1)</span><span>70%</span></div>
+            <div class="bar"><div class="bar-fill level-70"></div></div>
           </li>
           <li>
-            <div class="competence-ligne"><span>Espagnol (A1)</span><span>30%</span></div>
-            <div class="barre"><div class="barre-remplie niveau-30"></div></div>
+            <div class="skill-row"><span>Espagnol (A1)</span><span>30%</span></div>
+            <div class="bar"><div class="bar-fill level-30"></div></div>
           </li>
           </ul>
         </div>
@@ -130,21 +132,21 @@
     </div>
 
     <section class="section">
-      <div class="titre-section apparait">
+      <div class="section-title reveal">
         <h2>Parcours</h2>
       </div>
-      <ol class="parcours">
-        <li class="apparait">
+      <ol class="timeline">
+        <li class="reveal">
           <p class="date">2026</p>
           <h3>Baccalauréat, section informatique</h3>
           <p>Mathématiques, algorithmique et sciences et technologies de l'informatique.</p>
         </li>
-        <li class="apparait">
+        <li class="reveal">
           <p class="date">2026 - 2027</p>
           <h3>Licence en informatique, ISIMA</h3>
           <p>Première année : développement web, algorithmique et bases de l'informatique.</p>
         </li>
-        <li class="apparait">
+        <li class="reveal">
           <p class="date">Autoformation</p>
           <h3>Développeur front-end autodidacte</h3>
           <p>Cours vidéo sur HTML, CSS, JavaScript, Tailwind et React, puis premiers projets personnels.</p>
@@ -153,10 +155,10 @@
     </section>
 
     <section class="section">
-      <div class="titre-section apparait">
+      <div class="section-title reveal">
         <h2>Centres d'intérêt</h2>
       </div>
-      <ul class="badges apparait">
+      <ul class="badges reveal">
         <li>Développement web</li>
         <li>Design d'interfaces</li>
         <li>Robotique</li>
@@ -165,10 +167,10 @@
     </section>
   </main>
 
-  <footer class="pied">
-    <div class="conteneur pied-contenu">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <p>&copy; 2026 Yassine Wederni</p>
-      <!-- TODO : remplace ces liens par tes vrais profils -->
+      <!-- TODO: replace these links with your real profiles -->
       <ul>
         <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>

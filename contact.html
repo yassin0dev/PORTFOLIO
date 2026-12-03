@@ -9,117 +9,119 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
 
-  <!-- Écran de chargement -->
-  <div class="chargement" id="chargement" aria-hidden="true">
-    <div class="chargement-contenu">
-      <div class="chargement-logo"><span class="degrade-texte">YW</span></div>
-      <div class="chargement-barre"><div class="chargement-remplissage"></div></div>
-      <p class="chargement-texte">Chargement <span></span><span></span><span></span></p>
+  <!-- Loading screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo"><span class="gradient-text">YW</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Chargement <span></span><span></span><span></span></p>
     </div>
   </div>
 
-  <!-- Fond animé -->
-  <div class="fond-anime" aria-hidden="true">
-    <div class="tache tache-1"></div>
-    <div class="tache tache-2"></div>
-    <div class="tache tache-3"></div>
+  <!-- Animated background -->
+  <div class="animated-background" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <header class="entete" id="top">
-    <div class="conteneur entete-contenu">
-      <a class="logo" href="index.html"><h2 class="apparait retard-1">Yassine<span class="degrade-texte">Web</span></h2></a>
-      <button class="menu-bouton" id="menu-bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><h2 class="reveal delay-1">Yassine<span class="gradient-text">Web</span></h2></a>
       <nav class="menu" id="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="competences.html">Compétences</a></li>
           <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="contact.html" class="actif" aria-current="page">Contact</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
         </ul>
       </nav>
-      <div class="preferences">
-        <button class="preference-bouton" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
-        <select class="language-select" id="language-select" aria-label="Select language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-          <option value="ar">AR</option>
-        </select>
+      <div class="header-actions">
+        <div class="preferences">
+          <button class="preference-button" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
+          <select class="language-select" id="language-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+        <button class="menu-button" id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="conteneur">
+  <main class="container">
 
-    <div class="titre-page apparait">
-      <h1><span class="degrade-texte">Contact</span></h1>
+    <div class="page-title reveal">
+      <h1><span class="gradient-text">Contact</span></h1>
       <p>Une question, un projet ou une proposition de stage ? Écris-moi.</p>
     </div>
 
-    <div class="section deux-colonnes">
-      <section class="panneau apparait">
+    <div class="section two-columns">
+      <section class="panel reveal">
         <h2>Écris-moi</h2>
-        <form class="formulaire" id="formulaire-contact" novalidate>
-          <div class="rangee">
-          <div class="champ">
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" name="nom" autocomplete="family-name">
-            <p class="erreur" id="erreur-nom"></p>
+        <form class="form" id="contact-form" novalidate>
+          <div class="row">
+          <div class="field">
+            <label for="last-name">Nom</label>
+            <input type="text" id="last-name" name="last-name" autocomplete="family-name">
+            <p class="error" id="error-last-name"></p>
           </div>
-          <div class="champ">
-            <label for="prenom">Prénom</label>
-            <input type="text" id="prenom" name="prenom" autocomplete="given-name">
-            <p class="erreur" id="erreur-prenom"></p>
+          <div class="field">
+            <label for="first-name">Prénom</label>
+            <input type="text" id="first-name" name="first-name" autocomplete="given-name">
+            <p class="error" id="error-first-name"></p>
           </div>
           </div>
-          <div class="champ">
+          <div class="field">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email">
-            <p class="erreur" id="erreur-email"></p>
+            <p class="error" id="error-email"></p>
           </div>
-          <div class="champ">
-            <label for="objet">Objet</label>
-            <select id="objet" name="objet">
+          <div class="field">
+            <label for="subject">Objet</label>
+            <select id="subject" name="subject">
               <option value="">Choisis un objet</option>
-              <option value="stage">Proposition de stage</option>
-              <option value="projet">Proposition de projet</option>
+              <option value="internship">Proposition de stage</option>
+              <option value="project">Proposition de projet</option>
               <option value="question">Question</option>
-              <option value="autre">Autre</option>
+              <option value="other">Autre</option>
             </select>
-            <p class="erreur" id="erreur-objet"></p>
+            <p class="error" id="error-subject"></p>
           </div>
-          <div class="champ">
+          <div class="field">
             <label for="message">Message</label>
             <textarea id="message" name="message"></textarea>
-            <p class="erreur" id="erreur-message"></p>
+            <p class="error" id="error-message"></p>
           </div>
-          <button class="bouton" type="submit">Envoyer</button>
-          <p class="succes" id="message-succes" role="status" hidden>Message envoyé ! Merci, je te réponds bientôt.</p>
+          <button class="button" type="submit">Envoyer</button>
+          <p class="success" id="success-message" role="status" hidden>Message envoyé ! Merci, je te réponds bientôt.</p>
         </form>
       </section>
 
-      <section class="panneau apparait retard-2">
+      <section class="panel reveal delay-2">
         <h2>Coordonnées</h2>
-        <ul class="coordonnees">
-          <li><span class="etiquette-info">Email</span><a href="mailto:yassin.devv@gmail.com">yassin.devv@gmail.com</a></li>
-          <li><span class="etiquette-info">Ville</span><strong>Médenine, Tunisie</strong></li>
-          <!-- TODO : remplace ces liens par tes vrais profils -->
-          <li><span class="etiquette-info">Réseaux</span><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        <ul class="contact-list">
+          <li><span class="info-label">Email</span><a href="mailto:yassin.devv@gmail.com">yassin.devv@gmail.com</a></li>
+          <li><span class="info-label">Ville</span><strong>Médenine, Tunisie</strong></li>
+          <!-- TODO: replace these links with your real profiles -->
+          <li><span class="info-label">Réseaux</span><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </section>
     </div>
   </main>
 
-  <footer class="pied">
-    <div class="conteneur pied-contenu">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <p>&copy; 2026 Yassine Wederni</p>
-      <!-- TODO : remplace ces liens par tes vrais profils -->
+      <!-- TODO: replace these links with your real profiles -->
       <ul>
         <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>

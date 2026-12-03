@@ -1,94 +1,93 @@
 // ==========================================================
-// PORTFOLIO DE YASSINE WEDERNI - script.js
-// Contenu :
-//   1. Écran de chargement
-//   2. Menu hamburger (interaction personnalisée)
-//   3. Animations d'apparition au défilement
-//   4. Lueur qui suit la souris sur les cartes
-//   5. Validation du formulaire de contact
+// YASSINE WEDERNI PORTFOLIO - script.js
+// Contents:
+//   1. Loading screen
+//   2. Mobile menu (hamburger)
+//   3. Reveal animations on scroll
+//   4. Card glow that follows the mouse
+//   5. Contact form validation
+//   6. Theme and language (FR / EN / AR)
 // ==========================================================
 
-// On prévient le CSS que le JavaScript fonctionne (classe "js" sur <html>)
+// Tell the CSS that JavaScript works (class "js" on <html>)
 document.documentElement.classList.add('js');
 
-// Tout le code attend que la page HTML soit lue
+// All the code below waits until the HTML page has been read
 document.addEventListener('DOMContentLoaded', function () {
 
+  // ---------- 1. LOADING SCREEN ----------
+  // The screen disappears when two conditions are met:
+  // - the minimum delay has passed (so the animation can be seen)
+  // - the page is completely loaded
 
-  // ---------- 1. ÉCRAN DE CHARGEMENT ----------
-  // L'écran disparaît quand deux conditions sont remplies :
-  // - le délai minimum est passé (pour voir l'animation)
-  // - la page est complètement chargée
+  const loader = document.querySelector('#loader');
+  let delayFinished = false;
+  let pageLoaded = false;
 
-  const ecranChargement = document.querySelector('#chargement');
-  let delaiTermine = false;
-  let pageChargee = false;
-
-  function masquerChargement() {
-    if (delaiTermine && pageChargee) {
-      ecranChargement.classList.add('termine');
-      lancerApparitions(); // les animations démarrent quand l'écran disparaît
+  function hideLoader() {
+    if (delayFinished && pageLoaded) {
+      loader.classList.add('done');
+      startRevealAnimations(); // animations start when the screen disappears
     }
   }
 
   setTimeout(function () {
-    delaiTermine = true;
-    masquerChargement();
+    delayFinished = true;
+    hideLoader();
   }, 1300);
 
   if (document.readyState === 'complete') {
-    pageChargee = true;
-    masquerChargement();
+    pageLoaded = true;
+    hideLoader();
   } else {
     window.addEventListener('load', function () {
-      pageChargee = true;
-      masquerChargement();
+      pageLoaded = true;
+      hideLoader();
     });
   }
 
 
-  // ---------- 2. MENU HAMBURGER ----------
-  // Sur mobile, le menu est caché. Le bouton l'ouvre et le ferme.
+  // ---------- 2. MOBILE MENU ----------
+  // On small screens the menu is hidden. The button opens and closes it.
 
-  const boutonMenu = document.querySelector('#menu-bouton');
+  const menuButton = document.querySelector('#menu-button');
   const menu = document.querySelector('#menu');
 
-  // Ouvre (true) ou ferme (false) le menu
-  function changerMenu(ouvrir) {
-    menu.classList.toggle('ouvert', ouvrir);
-    boutonMenu.setAttribute('aria-expanded', ouvrir);
-    boutonMenu.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+  // Opens (true) or closes (false) the menu
+  function setMenuOpen(isOpen) {
+    menu.classList.toggle('open', isOpen);
+    menuButton.setAttribute('aria-expanded', isOpen);
+    menuButton.setAttribute('aria-label', window.i18n.ui(isOpen ? 'menuClose' : 'menuOpen'));
   }
 
-  // Clic sur le bouton : on inverse l'état du menu
-  boutonMenu.addEventListener('click', function () {
-    const estOuvert = menu.classList.contains('ouvert');
-    changerMenu(!estOuvert);
+  // Click on the button: switch the state of the menu
+  menuButton.addEventListener('click', function () {
+    setMenuOpen(!menu.classList.contains('open'));
   });
 
-  // Clic sur un lien du menu : on referme le menu
-  menu.querySelectorAll('a').forEach(function (lien) {
-    lien.addEventListener('click', function () {
-      changerMenu(false);
+  // Click on a menu link: close the menu
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      setMenuOpen(false);
     });
   });
 
-  // Touche Échap : on referme le menu
-  document.addEventListener('keydown', function (evenement) {
-    if (evenement.key === 'Escape') {
-      changerMenu(false);
+  // Escape key: close the menu
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
     }
   });
 
 
-  // ---------- 3. ANIMATIONS D'APPARITION ----------
-  // Chaque élément avec la classe "apparait" reçoit la classe "visible"
-  // quand il entre dans l'écran. Le CSS fait ensuite l'animation.
+  // ---------- 3. REVEAL ANIMATIONS ----------
+  // Each element with the class "reveal" receives the class "visible"
+  // when it enters the screen. The CSS then plays the animation.
 
-  function lancerApparitions() {
-    const elements = document.querySelectorAll('.apparait');
+  function startRevealAnimations() {
+    const elements = document.querySelectorAll('.reveal');
 
-    // Si le navigateur est trop ancien : on affiche tout directement
+    // Very old browser: show everything immediately
     if (!('IntersectionObserver' in window)) {
       elements.forEach(function (element) {
         element.classList.add('visible');
@@ -96,97 +95,100 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    const observateur = new IntersectionObserver(function (entrees) {
-      entrees.forEach(function (entree) {
-        if (entree.isIntersecting) {
-          entree.target.classList.add('visible');
-          observateur.unobserve(entree.target); // une seule fois par élément
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // only once per element
         }
       });
     }, { threshold: 0.15 });
 
     elements.forEach(function (element) {
-      observateur.observe(element);
+      observer.observe(element);
     });
   }
 
 
-  // ---------- 4. LUEUR SUR LES CARTES ----------
-  // On enregistre la position de la souris dans les variables CSS --x et --y
+  // ---------- 4. CARD GLOW ----------
+  // The mouse position is stored in the CSS variables --x and --y
 
-  document.querySelectorAll('.carte').forEach(function (carte) {
-    carte.addEventListener('mousemove', function (evenement) {
-      const zone = carte.getBoundingClientRect();
-      carte.style.setProperty('--x', (evenement.clientX - zone.left) + 'px');
-      carte.style.setProperty('--y', (evenement.clientY - zone.top) + 'px');
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('mousemove', function (event) {
+      const area = card.getBoundingClientRect();
+      card.style.setProperty('--x', (event.clientX - area.left) + 'px');
+      card.style.setProperty('--y', (event.clientY - area.top) + 'px');
     });
   });
 
 
-  // ---------- 5. VALIDATION DU FORMULAIRE DE CONTACT ----------
-  // Ce code ne fait rien sur les pages qui n'ont pas de formulaire.
+  // ---------- 5. CONTACT FORM VALIDATION ----------
+  // This code does nothing on pages without a form.
 
-  const formulaire = document.querySelector('#formulaire-contact');
+  const form = document.querySelector('#contact-form');
 
-  if (formulaire) {
-    const messageSucces = document.querySelector('#message-succes');
-    const champs = formulaire.querySelectorAll('input, select, textarea');
+  if (form) {
+    const successMessage = document.querySelector('#success-message');
+    const fields = form.querySelectorAll('input, select, textarea');
 
-    // Format d'email : texte@texte.texte
-    const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Email format: text@text.text
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // Affiche (ou efface) le message d'erreur sous un champ
-    function afficherErreur(champ, message) {
-      const zoneErreur = document.querySelector('#erreur-' + champ.id);
-      zoneErreur.textContent = message;
-      // La classe "invalide" colore la bordure en rouge
-      champ.parentElement.classList.toggle('invalide', message !== '');
+    // Shows (or clears) the error message under a field.
+    // The message key is stored so the message can be translated again
+    // if the language changes.
+    function showError(field, errorKey) {
+      const errorZone = document.querySelector('#error-' + field.id);
+      errorZone.dataset.errorKey = errorKey;
+      errorZone.textContent = errorKey ? window.i18n.msg(errorKey) : '';
+      // The class "invalid" turns the border red
+      field.parentElement.classList.toggle('invalid', errorKey !== '');
     }
 
-    // Vérifie un champ. Renvoie true si le champ est correct.
-    function verifierChamp(champ) {
-      const valeur = champ.value.trim();
-      let message = '';
+    // Checks one field. Returns true if the field is correct.
+    function validateField(field) {
+      const value = field.value.trim();
+      let errorKey = '';
 
-      if (valeur === '') {
-        message = document.documentElement.lang === 'en' ? 'This field is required.' : 'Ce champ est obligatoire.';
-      } else if (champ.id === 'email' && !formatEmail.test(valeur)) {
-        message = document.documentElement.lang === 'en' ? 'Invalid email (example: name@domain.com).' : 'Email invalide (exemple : nom@domaine.com).';
-      } else if (champ.id === 'message' && valeur.length < 20) {
-        message = document.documentElement.lang === 'en' ? 'The message must contain at least 20 characters.' : 'Le message doit contenir au moins 20 caractères.';
+      if (value === '') {
+        errorKey = 'required';
+      } else if (field.id === 'email' && !emailPattern.test(value)) {
+        errorKey = 'email';
+      } else if (field.id === 'message' && value.length < 20) {
+        errorKey = 'short';
       }
 
-      afficherErreur(champ, message);
-      return message === '';
+      showError(field, errorKey);
+      return errorKey === '';
     }
 
-    // Quand on corrige un champ en erreur, on le revérifie tout de suite
-    champs.forEach(function (champ) {
-      champ.addEventListener('input', function () {
-        if (champ.parentElement.classList.contains('invalide')) {
-          verifierChamp(champ);
+    // When a field in error is corrected, check it again right away
+    fields.forEach(function (field) {
+      field.addEventListener('input', function () {
+        if (field.parentElement.classList.contains('invalid')) {
+          validateField(field);
         }
       });
     });
 
-    // Envoi du formulaire
-    formulaire.addEventListener('submit', function (evenement) {
-      evenement.preventDefault(); // on empêche l'envoi réel de la page
+    // Form submission
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // stop the real page submission
 
-      let toutEstValide = true;
+      let isFormValid = true;
 
-      // On vérifie tous les champs pour afficher toutes les erreurs d'un coup
-      champs.forEach(function (champ) {
-        if (!verifierChamp(champ)) {
-          toutEstValide = false;
+      // Check every field so all errors are shown at once
+      fields.forEach(function (field) {
+        if (!validateField(field)) {
+          isFormValid = false;
         }
       });
 
-      if (toutEstValide) {
-        messageSucces.hidden = false; // affiche la confirmation
-        formulaire.reset();           // vide le formulaire
+      if (isFormValid) {
+        successMessage.hidden = false; // show the confirmation
+        form.reset();                  // empty the form
       } else {
-        messageSucces.hidden = true;
+        successMessage.hidden = true;
       }
     });
   }
@@ -194,198 +196,297 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-document.addEventListener('DOMContentLoaded', function () {
-  const themeButton = document.querySelector('#theme-toggle');
-  const languageSelect = document.querySelector('#language-select');
-  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
-  const savedLanguage = localStorage.getItem('portfolio-language') || 'en';
+// ==========================================================
+// 6. THEME AND LANGUAGE (FR / EN / AR)
+// Every text of the site is written in French in the HTML.
+// The ENTRIES table below holds [French, English, Arabic].
+// The script remembers the original text of each element,
+// so the language can be switched as many times as needed.
+// ==========================================================
+(function () {
 
-  const translations = {
-    'Accueil':'Home','Compétences':'Skills','Réalisations':'Projects','Contact':'Contact',
-    'Disponible pour des projets et des stages':'Available for projects and internships',
-    'Étudiant en informatique, développeur front-end passionné.':'Computer science student and passionate front-end developer.',
-    "Je suis Yassine, étudiant en informatique en Tunisie. Je me suis formé seul au développement web avec HTML, CSS, JavaScript et React. J'aime créer des interfaces claires, rapides et élégantes. Je cherche des projets et un stage pour continuer à progresser.":'I am Yassine, a computer science student in Tunisia. I taught myself web development with HTML, CSS, JavaScript and React. I enjoy creating clear, fast and elegant interfaces. I am looking for projects and an internship to keep improving.',
-    'Voir mes projets':'View my projects','Dernières réalisations':'Latest projects',
-    "Un aperçu de ce que j'ai construit ces derniers mois.":'A look at what I have built over the past few months.',
-    'Mon site vitrine, conçu en HTML, CSS et JavaScript.':'My personal website, built with HTML, CSS and JavaScript.',
-    'Une boutique en ligne avec un catalogue de produits.':'An online store with a product catalog.',
-    'Une application qui permet d’organiser les tâches et de suivre les objectifs quotidiens.':'An application to organize tasks and track daily goals.',
-    "Une application qui permet d'organiser les tâches et de suivre les objectifs quotidiens.":'An application to organize tasks and track daily goals.',
-    'Disponible pour des projets et des stages':'Available for projects and internships',
-    'Médenine, Tunisie':'Medenine, Tunisia',
-    'Chargement':'Loading','Compétences & Parcours':'Skills & Background',
-    "Ce que je sais faire, les langues que je parle et le chemin que j'ai suivi.":'What I can do, the languages I speak and the path I have followed.',
-    'Compétences techniques':'Technical skills','Compétences transversales':'Soft skills',
-    'Langues parlées':'Languages','Parcours':'Education & Experience','Centres d’intérêt':'Interests',
-    'Centres d\'intérêt':'Interests','Autonomie : je me suis formé seul':'Self-learning',
-    'Travail en équipe':'Teamwork','Résolution de problèmes':'Problem solving','Créativité':'Creativity',
-    'Français (B1)':'French (B1)','Anglais (B1)':'English (B1)','Espagnol (A1)':'Spanish (A1)',
-    'Baccalauréat, section informatique':'High School Diploma, Computer Science',
-    'Mathématiques, algorithmique et sciences et technologies de l’informatique.':'Mathematics, algorithms, and computer science and technology.',
-    "Mathématiques, algorithmique et sciences et technologies de l'informatique.":'Mathematics, algorithms, and computer science and technology.',
-    'Licence en informatique, ISIMA':'Bachelor’s Degree in Computer Science, ISIMA',
-    'Première année : développement web, algorithmique et bases de l’informatique.':'First year: web development, algorithms and computer science fundamentals.',
-    'Première année : développement web, algorithmique et bases de l\'informatique.':'First year: web development, algorithms and computer science fundamentals.',
-    'Autoformation':'Self-learning','Développeur front-end autodidacte':'Self-taught Front-End Developer',
-    'Cours vidéo sur HTML, CSS, JavaScript, Tailwind et React, puis premiers projets personnels.':'Video courses on HTML, CSS, JavaScript, Tailwind and React, followed by first personal projects.',
-    'Développement web':'Web development','Design d’interfaces':'Interface design','Design d\'interfaces':'Interface design',
-    'Robotique':'Robotics','Intelligence artificielle':'Artificial intelligence',
-    'Réalisations':'Projects','Mes projets : ce que j’ai construit, pourquoi et avec quels outils.':'My projects: what I built, why I built them and which tools I used.',
-    "Mes projets : ce que j'ai construit, pourquoi et avec quels outils.":'My projects: what I built, why I built them and which tools I used.',
-    'Portfolio personnel':'Personal portfolio','Boutique e-commerce':'E-commerce store','Application CRUD':'CRUD application',
-    'Contexte :':'Context:','Objectif :':'Objective:','Mon rôle :':'My role:',
-    'Projet de cours de développement web.':'Web development course project.',
-    'Présenter mon profil, mes compétences et mes projets.':'Present my profile, skills and projects.',
-    'Conception, design et code en entier.':'Full design and development.',
-    'Projet personnel pour apprendre.':'Personal learning project.',
-    'Créer une boutique en ligne avec un catalogue de produits.':'Build an online store with a product catalog.',
-    'Conception de l’interface et développement.':'Interface design and development.',
-    'Conception de l\'interface et développement.':'Interface design and development.',
-    'Besoin d’une application simple pour organiser les tâches quotidiennes.':'A need for a simple application to organize daily tasks.',
-    'Besoin d\'une application simple pour organiser les tâches quotidiennes.':'A need for a simple application to organize daily tasks.',
-    'Faciliter la gestion des tâches, suivre leur progression et améliorer la productivité.':'Make it easier to manage tasks, track progress and improve productivity.',
-    'Concevoir et développer une interface web intuitive permettant d’ajouter, modifier, supprimer et marquer les tâches comme terminées.':'Design and develop an intuitive web interface to add, edit, delete and mark tasks as completed.',
-    'Concevoir et développer une interface web intuitive permettant d\'ajouter, modifier, supprimer et marquer les tâches comme terminées.':'Design and develop an intuitive web interface to add, edit, delete and mark tasks as completed.',
-    'Projet pour apprendre la gestion de données.':'A project to learn data management.',
-    'Créer, lire, modifier et supprimer des éléments dans une liste.':'Create, read, update and delete items in a list.',
-    'Conception et développement.':'Design and development.',
-    'Date : ':'Date: ',
-    'Une question, un projet ou une proposition de stage ? Écris-moi.':'A question, a project or an internship opportunity? Get in touch.',
-    'Écris-moi':'Get in touch','Nom':'Last name','Prénom':'First name','Objet':'Subject',
-    'Choisis un objet':'Choose a subject','Proposition de stage':'Internship opportunity',
-    'Proposition de projet':'Project proposal','Question':'Question','Autre':'Other',
-    'Message':'Message','Envoyer':'Send','Message envoyé ! Merci, je te réponds bientôt.':'Message sent! Thank you, I will get back to you soon.',
-    'Coordonnées':'Contact details','Ville':'City','Réseaux':'Social media',
-    'Médenine, Tunisie':'Medenine, Tunisia','Retour en haut':'Back to top',
-    'Un projet en tête ?':'Have a project in mind?','Parlons-en. Je réponds à tous les messages.':'Let’s talk. I reply to every message.',
-    'Me contacter':'Contact me','Voir le projet':'View project',
-    'Développeur front-end':'Front-End Developer',
-    'Ce champ est obligatoire.':'This field is required.',
-    'Email invalide (exemple : nom@domaine.com).':'Invalid email (example: name@domain.com).',
-    'Le message doit contenir au moins 20 caractères.':'The message must contain at least 20 characters.'
+  const ENTRIES = [
+    // --- Navigation and shared elements ---
+    ['Accueil', 'Home', 'الرئيسية'],
+    ['Compétences', 'Skills', 'المهارات'],
+    ['Réalisations', 'Projects', 'المشاريع'],
+    ['Contact', 'Contact', 'اتصل بي'],
+    ['Chargement', 'Loading', 'جارٍ التحميل'],
+    ['Yassine', 'Yassine', 'ياسين '],
+    ['Web', 'Web', 'ويب'],
+    ['© 2026 Yassine Wederni', '© 2026 Yassine Wederni', '© 2026 ياسين ودرني'],
+    ['Retour en haut', 'Back to top', 'العودة إلى الأعلى'],
+    ['Me contacter', 'Contact me', 'تواصل معي'],
+    ['Voir mes projets', 'View my projects', 'استعرض مشاريعي'],
+    ['Voir le projet', 'View project', 'عرض المشروع'],
+    ['Navigation principale', 'Main navigation', 'التنقل الرئيسي'],
+
+    // --- Home ---
+    ['Disponible pour des projets et des stages', 'Available for projects and internships', 'متاح للمشاريع والتدريب'],
+    ['Yassine Wederni', 'Yassine Wederni', 'ياسين ودرني'],
+    ['Étudiant en informatique, développeur front-end passionné.', 'Computer science student and passionate front-end developer.', 'طالب علوم حاسوب ومطوّر واجهات أمامية شغوف.'],
+    ["Je suis Yassine, étudiant en informatique en Tunisie. Je me suis formé seul au développement web avec HTML, CSS, JavaScript et React. J'aime créer des interfaces claires, rapides et élégantes. Je cherche des projets et un stage pour continuer à progresser.",
+     'I am Yassine, a computer science student in Tunisia. I taught myself web development with HTML, CSS, JavaScript and React. I enjoy creating clear, fast and elegant interfaces. I am looking for projects and an internship to keep improving.',
+     'أنا ياسين، طالب علوم حاسوب في تونس. تعلّمت تطوير الويب بنفسي باستخدام HTML وCSS وJavaScript وReact. أحب تصميم واجهات واضحة وسريعة وأنيقة. أبحث عن مشاريع وتدريب لمواصلة التطور.'],
+    ['Médenine, Tunisie', 'Medenine, Tunisia', 'مدنين، تونس'],
+    ['Dernières réalisations', 'Latest projects', 'أحدث المشاريع'],
+    ["Un aperçu de ce que j'ai construit ces derniers mois.", 'A look at what I have built over the past few months.', 'نظرة على ما أنجزته خلال الأشهر الماضية.'],
+    ['Portfolio personnel', 'Personal portfolio', 'معرض أعمالي الشخصي'],
+    ['Mon site vitrine, conçu en HTML, CSS et JavaScript.', 'My personal website, built with HTML, CSS and JavaScript.', 'موقعي الشخصي، مبني بلغات HTML وCSS وJavaScript.'],
+    ['Boutique e-commerce', 'E-commerce store', 'متجر إلكتروني'],
+    ['Une boutique en ligne avec un catalogue de produits.', 'An online store with a product catalog.', 'متجر إلكتروني يضم كتالوجاً للمنتجات.'],
+    ['To Do List', 'To Do List', 'قائمة المهام'],
+    ["Une application qui permet d'organiser les tâches et de suivre les objectifs quotidiens.", 'An application to organize tasks and track daily goals.', 'تطبيق يساعد على تنظيم المهام ومتابعة الأهداف اليومية.'],
+    ['Un projet en tête ?', 'Have a project in mind?', 'هل لديك مشروع في بالك؟'],
+    ['Parlons-en. Je réponds à tous les messages.', 'Let’s talk. I reply to every message.', 'لنتحدث عنه. أرد على جميع الرسائل.'],
+
+    // --- Skills ---
+    ['Compétences & Parcours', 'Skills & Background', 'المهارات والمسار'],
+    ["Ce que je sais faire, les langues que je parle et le chemin que j'ai suivi.", 'What I can do, the languages I speak and the path I have followed.', 'ما أستطيع فعله، واللغات التي أتحدثها، والمسار الذي سلكته.'],
+    ['Compétences techniques', 'Technical skills', 'المهارات التقنية'],
+    ['Compétences transversales', 'Soft skills', 'المهارات الشخصية'],
+    ['Autonomie : je me suis formé seul', 'Autonomy: I taught myself', 'الاستقلالية: تعلّمت بنفسي'],
+    ['Travail en équipe', 'Teamwork', 'العمل الجماعي'],
+    ['Résolution de problèmes', 'Problem solving', 'حل المشكلات'],
+    ['Créativité', 'Creativity', 'الإبداع'],
+    ['Langues parlées', 'Languages', 'اللغات'],
+    ['Français (B1)', 'French (B1)', 'الفرنسية (B1)'],
+    ['Anglais (B1)', 'English (B1)', 'الإنجليزية (B1)'],
+    ['Espagnol (A1)', 'Spanish (A1)', 'الإسبانية (A1)'],
+    ['Parcours', 'Education & Experience', 'التعليم والخبرة'],
+    ['Baccalauréat, section informatique', 'Baccalaureate, Computer Science', 'شهادة الباكالوريا، شعبة الإعلامية'],
+    ["Mathématiques, algorithmique et sciences et technologies de l'informatique.", 'Mathematics, algorithms, and computer science and technology.', 'الرياضيات والخوارزميات وعلوم وتكنولوجيات الإعلامية.'],
+    ['Licence en informatique, ISIMA', 'Bachelor’s Degree in Computer Science, ISIMA', 'إجازة في الإعلامية، المعهد العالي للإعلامية والرياضيات بالمنستير (ISIMA)'],
+    ["Première année : développement web, algorithmique et bases de l'informatique.", 'First year: web development, algorithms and computer science fundamentals.', 'السنة الأولى: تطوير الويب والخوارزميات وأساسيات الإعلامية.'],
+    ['Autoformation', 'Self-learning', 'التعلم الذاتي'],
+    ['Développeur front-end autodidacte', 'Self-taught Front-End Developer', 'مطوّر واجهات أمامية بالتعلم الذاتي'],
+    ['Cours vidéo sur HTML, CSS, JavaScript, Tailwind et React, puis premiers projets personnels.', 'Video courses on HTML, CSS, JavaScript, Tailwind and React, followed by first personal projects.', 'دورات مصوّرة في HTML وCSS وJavaScript وTailwind وReact، ثم أولى مشاريعي الشخصية.'],
+    ["Centres d'intérêt", 'Interests', 'الاهتمامات'],
+    ['Développement web', 'Web development', 'تطوير الويب'],
+    ["Design d'interfaces", 'Interface design', 'تصميم الواجهات'],
+    ['Robotique', 'Robotics', 'الروبوتات'],
+    ['Intelligence artificielle', 'Artificial intelligence', 'الذكاء الاصطناعي'],
+
+    // --- Projects ---
+    ["Mes projets : ce que j'ai construit, pourquoi et avec quels outils.", 'My projects: what I built, why I built them and which tools I used.', 'مشاريعي: ما بنيته، ولماذا بنيته، وبأي أدوات.'],
+    ['Application CRUD', 'CRUD application', 'تطبيق CRUD لإدارة البيانات'],
+    ['Contexte :', 'Context:', 'السياق:'],
+    ['Objectif :', 'Objective:', 'الهدف:'],
+    ['Mon rôle :', 'My role:', 'دوري:'],
+    ['Projet de cours de développement web.', 'Web development course project.', 'مشروع ضمن دورة تطوير الويب.'],
+    ['Présenter mon profil, mes compétences et mes projets.', 'Present my profile, skills and projects.', 'تقديم ملفي الشخصي ومهاراتي ومشاريعي.'],
+    ['Conception, design et code en entier.', 'Full design and development.', 'التصميم والبرمجة بالكامل.'],
+    ['Projet personnel pour apprendre.', 'Personal learning project.', 'مشروع شخصي بهدف التعلّم.'],
+    ['Créer une boutique en ligne avec un catalogue de produits.', 'Build an online store with a product catalog.', 'إنشاء متجر إلكتروني يضم كتالوجاً للمنتجات.'],
+    ["Conception de l'interface et développement.", 'Interface design and development.', 'تصميم الواجهة والتطوير.'],
+    ["Besoin d'une application simple pour organiser les tâches quotidiennes.", 'A need for a simple application to organize daily tasks.', 'الحاجة إلى تطبيق بسيط لتنظيم المهام اليومية.'],
+    ['Faciliter la gestion des tâches, suivre leur progression et améliorer la productivité.', 'Make it easier to manage tasks, track progress and improve productivity.', 'تسهيل إدارة المهام ومتابعة تقدّمها وتحسين الإنتاجية.'],
+    ["Concevoir et développer une interface web intuitive permettant d'ajouter, modifier, supprimer et marquer les tâches comme terminées.", 'Design and develop an intuitive web interface to add, edit, delete and mark tasks as completed.', 'تصميم وتطوير واجهة ويب سهلة الاستخدام تتيح إضافة المهام وتعديلها وحذفها ووضع علامة عليها كمكتملة.'],
+    ['Projet pour apprendre la gestion de données.', 'A project to learn data management.', 'مشروع لتعلّم إدارة البيانات.'],
+    ['Créer, lire, modifier et supprimer des éléments dans une liste.', 'Create, read, update and delete items in a list.', 'إنشاء عناصر القائمة وقراءتها وتعديلها وحذفها.'],
+    ['Conception et développement.', 'Design and development.', 'التصميم والتطوير.'],
+    ['Date : 2026', 'Date: 2026', 'التاريخ: 2026'],
+
+    // --- Contact ---
+    ['Une question, un projet ou une proposition de stage ? Écris-moi.', 'A question, a project or an internship opportunity? Get in touch.', 'هل لديك سؤال أو مشروع أو عرض تدريب؟ راسلني.'],
+    ['Écris-moi', 'Get in touch', 'راسلني'],
+    ['Nom', 'Last name', 'اللقب'],
+    ['Prénom', 'First name', 'الاسم'],
+    ['Email', 'Email', 'البريد الإلكتروني'],
+    ['Objet', 'Subject', 'الموضوع'],
+    ['Choisis un objet', 'Choose a subject', 'اختر موضوعاً'],
+    ['Proposition de stage', 'Internship opportunity', 'عرض تدريب'],
+    ['Proposition de projet', 'Project proposal', 'اقتراح مشروع'],
+    ['Question', 'Question', 'سؤال'],
+    ['Autre', 'Other', 'أخرى'],
+    ['Message', 'Message', 'الرسالة'],
+    ['Envoyer', 'Send', 'إرسال'],
+    ['Message envoyé ! Merci, je te réponds bientôt.', 'Message sent! Thank you, I will get back to you soon.', 'تم إرسال الرسالة! شكراً لك، سأردّ عليك قريباً.'],
+    ['Coordonnées', 'Contact details', 'معلومات التواصل'],
+    ['Ville', 'City', 'المدينة'],
+    ['Réseaux', 'Social media', 'مواقع التواصل']
+  ];
+
+  // Page titles and descriptions (<title> and <meta description> tags)
+  const TITLES = [
+    ['Yassine Wederni - Portfolio', 'Yassine Wederni - Portfolio', 'ياسين ودرني - معرض الأعمال'],
+    ['Compétences et parcours - Yassine Wederni', 'Skills and Background - Yassine Wederni', 'المهارات والمسار - ياسين ودرني'],
+    ['Réalisations - Yassine Wederni', 'Projects - Yassine Wederni', 'المشاريع - ياسين ودرني'],
+    ['Contact - Yassine Wederni', 'Contact - Yassine Wederni', 'اتصل بي - ياسين ودرني']
+  ];
+  const DESCRIPTIONS = [
+    ['Portfolio de Yassine Wederni, étudiant en informatique et développeur front-end.', 'Portfolio of Yassine Wederni, computer science student and front-end developer.', 'معرض أعمال ياسين ودرني، طالب علوم حاسوب ومطوّر واجهات أمامية.'],
+    ["Compétences techniques, langues, parcours et centres d'intérêt de Yassine Wederni.", 'Technical skills, languages, background and interests of Yassine Wederni.', 'المهارات التقنية واللغات والمسار الدراسي واهتمامات ياسين ودرني.'],
+    ["Les projets réalisés par Yassine Wederni : portfolio, boutique, appli d'étude IA et application CRUD.", 'Projects by Yassine Wederni: portfolio, online store, AI study app and CRUD application.', 'المشاريع التي أنجزها ياسين ودرني: معرض أعمال، متجر إلكتروني، تطبيق دراسة بالذكاء الاصطناعي وتطبيق CRUD.'],
+    ['Contacter Yassine Wederni : formulaire, email et ville.', 'Contact Yassine Wederni: form, email and city.', 'تواصل مع ياسين ودرني: نموذج مراسلة، بريد إلكتروني ومدينة.']
+  ];
+
+  // Alternative texts of the images
+  const ALTS = [
+    ['Portrait de Yassine Wederni, lunettes rondes, cheveux bouclés', 'Portrait of Yassine Wederni, round glasses, curly hair', 'صورة شخصية لياسين ودرني بنظارات دائرية وشعر مجعّد'],
+    ["Illustration d'une fenêtre de site web avec titre, texte et trois blocs colorés", 'Illustration of a website window with a title, text and three colored blocks', 'رسم توضيحي لنافذة موقع ويب فيها عنوان ونص وثلاث كتل ملوّنة'],
+    ["Illustration d'une boutique en ligne avec trois produits et boutons", 'Illustration of an online store with three products and buttons', 'رسم توضيحي لمتجر إلكتروني فيه ثلاثة منتجات وأزرار'],
+    ["Illustration d'une conversation avec une intelligence artificielle", 'Illustration of a conversation with an artificial intelligence', 'رسم توضيحي لمحادثة مع الذكاء الاصطناعي'],
+    ["Illustration d'un tableau de données avec boutons pour modifier et supprimer", 'Illustration of a data table with edit and delete buttons', 'رسم توضيحي لجدول بيانات فيه أزرار للتعديل والحذف']
+  ];
+
+  // Interface texts generated by the script
+  const UI = {
+    menuOpen:   ['Ouvrir le menu', 'Open menu', 'فتح القائمة'],
+    menuClose:  ['Fermer le menu', 'Close menu', 'إغلاق القائمة'],
+    toLight:    ['Passer en mode clair', 'Switch to light mode', 'التبديل إلى الوضع الفاتح'],
+    toDark:     ['Passer en mode sombre', 'Switch to dark mode', 'التبديل إلى الوضع الداكن'],
+    langLabel:  ['Choisir la langue', 'Select language', 'اختيار اللغة'],
+    required:   ['Ce champ est obligatoire.', 'This field is required.', 'هذا الحقل مطلوب.'],
+    email:      ['Email invalide (exemple : nom@domaine.com).', 'Invalid email (example: name@domain.com).', 'البريد الإلكتروني غير صالح (مثال: name@domain.com).'],
+    short:      ['Le message doit contenir au moins 20 caractères.', 'The message must contain at least 20 characters.', 'يجب أن تتكون الرسالة من 20 حرفاً على الأقل.']
   };
 
-  const arabicTranslations = {
-    'Accueil':'الرئيسية','Compétences':'المهارات','Réalisations':'المشاريع','Contact':'اتصل بي',
-    'Disponible pour des projets et des stages':'متاح للمشاريع والتدريب',
-    'Étudiant en informatique, développeur front-end passionné.':'طالب علوم حاسوب ومطوّر واجهات أمامية شغوف.',
-    'Voir mes projets':'استعرض مشاريعي','Dernières réalisations':'أحدث المشاريع',
-    'Compétences & Parcours':'المهارات والمسار','Compétences techniques':'المهارات التقنية',
-    'Compétences transversales':'المهارات الشخصية','Langues parlées':'اللغات',
-    'Parcours':'التعليم والخبرة','Centres d’intérêt':'الاهتمامات',"Centres d'intérêt":'الاهتمامات',
-    'Travail en équipe':'العمل الجماعي','Résolution de problèmes':'حل المشكلات','Créativité':'الإبداع',
-    'Autoformation':'التعلم الذاتي','Développeur front-end autodidacte':'مطوّر واجهات أمامية بالتعلم الذاتي',
-    'Développement web':'تطوير الويب','Design d’interfaces':'تصميم الواجهات',"Design d'interfaces":'تصميم الواجهات',
-    'Robotique':'الروبوتات','Intelligence artificielle':'الذكاء الاصطناعي',
-    'Réalisations':'المشاريع','Portfolio personnel':'معرض أعمال شخصي',
-    'Boutique e-commerce':'متجر إلكتروني','Application CRUD':'تطبيق إدارة البيانات',
-    'Contexte :':'السياق:','Objectif :':'الهدف:','Mon rôle :':'دوري:',
-    'Me contacter':'تواصل معي','Voir le projet':'عرض المشروع',
-    'Développeur front-end':'مطوّر واجهات أمامية',
-    'Nom':'اللقب','Prénom':'الاسم','Objet':'الموضوع','Choisis un objet':'اختر موضوعاً',
-    'Proposition de stage':'فرصة تدريب','Proposition de projet':'اقتراح مشروع',
-    'Question':'سؤال','Autre':'أخرى','Message':'الرسالة','Envoyer':'إرسال',
-    'Message envoyé ! Merci, je te réponds bientôt.':'تم إرسال الرسالة! شكراً، سأرد عليك قريباً.',
-    'Coordonnées':'معلومات التواصل','Ville':'المدينة','Réseaux':'وسائل التواصل',
-    'Médenine, Tunisie':'مدنين، تونس','Retour en haut':'العودة إلى الأعلى',
-    'Un projet en tête ?':'هل لديك مشروع؟','Écris-moi':'راسلني',
-    'Une question, un projet ou une proposition de stage ? Écris-moi.':'هل لديك سؤال أو مشروع أو فرصة تدريب؟ راسلني.',
-    'Chargement':'جارٍ التحميل','Date : ':'التاريخ: ',
-    'Ce champ est obligatoire.':'هذا الحقل مطلوب.',
-    'Email invalide (exemple : nom@domaine.com).':'البريد الإلكتروني غير صالح (مثال: name@domain.com).',
-    'Le message doit contenir au moins 20 caractères.':'يجب أن تتكون الرسالة من 20 حرفاً على الأقل.'
+  const LANGS = ['fr', 'en', 'ar'];
+  const IDX = { fr: 0, en: 1, ar: 2 };
+
+  // Lookup key: simplified spaces, straight apostrophes
+  function norm(text) {
+    return text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  }
+
+  function table(list) {
+    const map = {};
+    list.forEach(function (row) { map[norm(row[0])] = row; });
+    return map;
+  }
+  const textMap = table(ENTRIES);
+  const titleMap = table(TITLES);
+  const descMap = table(DESCRIPTIONS);
+  const altMap = table(ALTS);
+
+  let currentLang = 'fr';
+  const originals = new WeakMap(); // node or element -> original (French) text
+
+  window.i18n = {
+    ui: function (key) { return UI[key][IDX[currentLang]]; },
+    msg: function (key) { return UI[key][IDX[currentLang]]; }
   };
+
+  function translateTextNodes(lang) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script, style, .error')) continue;
+      if (!originals.has(node)) {
+        if (!node.nodeValue.trim()) continue;
+        originals.set(node, node.nodeValue);
+      }
+      const original = originals.get(node);
+      const row = textMap[norm(original)];
+      if (!row) continue;
+      const leading = original.match(/^\s*/)[0];
+      const trailing = original.match(/\s*$/)[0];
+      node.nodeValue = leading + row[IDX[lang]] + trailing;
+    }
+  }
+
+  function translateAttribute(element, attr, map, lang) {
+    const key = attr + ':' + (element.tagName || 'meta');
+    let stored = originals.get(element);
+    if (!stored) { stored = {}; originals.set(element, stored); }
+    if (stored[key] === undefined) stored[key] = element.getAttribute(attr) || '';
+    const row = map[norm(stored[key])];
+    if (row) element.setAttribute(attr, row[IDX[lang]]);
+  }
+
+  function translateHead(lang) {
+    // Page title
+    if (originals.get(document) === undefined) originals.set(document, document.title);
+    const titleRow = titleMap[norm(originals.get(document))];
+    if (titleRow) document.title = titleRow[IDX[lang]];
+
+    // Meta description
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) translateAttribute(meta, 'content', descMap, lang);
+  }
+
+  function renderInterface(lang) {
+    // Images
+    document.querySelectorAll('img[alt]').forEach(function (img) {
+      translateAttribute(img, 'alt', altMap, lang);
+    });
+
+    // Navigation
+    const nav = document.querySelector('nav[aria-label]');
+    if (nav) translateAttribute(nav, 'aria-label', textMap, lang);
+
+    // Menu button
+    const menuButton = document.querySelector('#menu-button');
+    if (menuButton) {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-label', UI[open ? 'menuClose' : 'menuOpen'][IDX[lang]]);
+    }
+
+    // Language select
+    const select = document.querySelector('#language-select');
+    if (select) select.setAttribute('aria-label', UI.langLabel[IDX[lang]]);
+
+    // Form error messages already on screen
+    document.querySelectorAll('.error').forEach(function (zone) {
+      if (zone.dataset.errorKey) zone.textContent = UI[zone.dataset.errorKey][IDX[lang]];
+    });
+  }
 
   function applyTheme(theme) {
+    const themeButton = document.querySelector('#theme-toggle');
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('portfolio-theme', theme);
+    try { localStorage.setItem('portfolio-theme', theme); } catch (e) {}
     if (themeButton) {
+      const label = UI[theme === 'dark' ? 'toLight' : 'toDark'][IDX[currentLang]];
       themeButton.querySelector('.theme-icon').textContent = theme === 'dark' ? '☀' : '☾';
-      themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      themeButton.setAttribute('title', theme === 'dark' ? 'Light mode' : 'Dark mode');
+      themeButton.setAttribute('aria-label', label);
+      themeButton.setAttribute('title', label);
     }
   }
 
   function applyLanguage(language) {
-    const lang = ['en', 'fr', 'ar'].includes(language) ? language : 'en';
+    const lang = LANGS.includes(language) ? language : 'en';
+    currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    if (languageSelect) languageSelect.value = lang;
 
-    const englishToFrench = Object.fromEntries(Object.entries(translations).map(([fr, en]) => [en, fr]));
-    const englishToArabic = Object.fromEntries(
-      Object.entries(translations).map(([fr, en]) => [en, arabicTranslations[fr] || en])
-    );
+    const select = document.querySelector('#language-select');
+    if (select) select.value = lang;
 
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const original = node.nodeValue;
-      const trimmed = original.trim();
-      if (!trimmed) continue;
-      const normalized = trimmed.replace(/\s+/g, ' ');
+    translateTextNodes(lang);
+    translateHead(lang);
+    renderInterface(lang);
+    applyTheme(document.documentElement.dataset.theme || 'dark');
 
-      let frenchKey = translations[trimmed] !== undefined ? trimmed
-        : translations[normalized] !== undefined ? normalized
-        : englishToFrench[trimmed] || englishToFrench[normalized]
-        || Object.keys(arabicTranslations).find(key => arabicTranslations[key] === trimmed || arabicTranslations[key] === normalized);
-
-      let translated = trimmed;
-      if (lang === 'fr') {
-        translated = frenchKey || trimmed;
-      } else if (lang === 'en') {
-        translated = frenchKey ? (translations[frenchKey] || frenchKey) : trimmed;
-      } else if (lang === 'ar') {
-        translated = frenchKey ? (arabicTranslations[frenchKey] || translations[frenchKey] || frenchKey) : trimmed;
-      }
-
-      if (translated !== trimmed) {
-        const leading = original.match(/^\s*/)[0];
-        const trailing = original.match(/\s*$/)[0];
-        node.nodeValue = leading + translated + trailing;
-      }
-    }
-
-    const titleMap = {
-      'Yassine Wederni - Portfolio': 'Yassine Wederni - Portfolio',
-      'Compétences et parcours - Yassine Wederni': 'Skills and Background - Yassine Wederni',
-      'Réalisations - Yassine Wederni': 'Projects - Yassine Wederni',
-      'Contact - Yassine Wederni': 'Contact - Yassine Wederni'
-    };
-    const englishTitle = titleMap[document.title] || document.title;
-    if (lang === 'en') {
-      document.title = englishTitle;
-    } else if (lang === 'fr') {
-      const frenchTitle = Object.keys(titleMap).find(key => titleMap[key] === englishTitle);
-      if (frenchTitle) document.title = frenchTitle;
-    } else {
-      document.title = ({
-        'Yassine Wederni - Portfolio': 'ياسين ودرني - معرض الأعمال',
-        'Skills and Background - Yassine Wederni': 'المهارات والمسار - ياسين ودرني',
-        'Projects - Yassine Wederni': 'المشاريع - ياسين ودرني',
-        'Contact - Yassine Wederni': 'اتصل بي - ياسين ودرني'
-      })[englishTitle] || englishTitle;
-    }
-
-    const firstOption = document.querySelector('#objet option');
-    if (firstOption) {
-      firstOption.textContent = lang === 'en' ? 'Choose a subject' : lang === 'ar' ? 'اختر موضوعاً' : 'Choisis un objet';
-    }
-
-    localStorage.setItem('portfolio-language', lang);
+    try { localStorage.setItem('portfolio-language', lang); } catch (e) {}
   }
 
-  applyTheme(savedTheme);
-  applyLanguage(savedLanguage);
+  document.addEventListener('DOMContentLoaded', function () {
+    let savedTheme = 'dark';
+    let savedLanguage = 'en';
+    try {
+      savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+      savedLanguage = localStorage.getItem('portfolio-language') || 'en';
+    } catch (e) {}
 
-  if (themeButton) {
-    themeButton.addEventListener('click', function () {
-      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
-  }
-  if (languageSelect) {
-    languageSelect.addEventListener('change', function () {
-      applyLanguage(languageSelect.value);
-    });
-  }
-});
+    // The HTML is in French: applyLanguage remembers this original text
+    document.documentElement.dataset.theme = savedTheme;
+    applyLanguage(savedLanguage);
+
+    const themeButton = document.querySelector('#theme-toggle');
+    const languageSelect = document.querySelector('#language-select');
+
+    if (themeButton) {
+      themeButton.addEventListener('click', function () {
+        applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+    }
+    if (languageSelect) {
+      languageSelect.addEventListener('change', function () {
+        applyLanguage(languageSelect.value);
+      });
+    }
+  });
+})();

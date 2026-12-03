@@ -9,63 +9,65 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
 
-  <!-- Écran de chargement -->
-  <div class="chargement" id="chargement" aria-hidden="true">
-    <div class="chargement-contenu">
-      <div class="chargement-logo"><span class="degrade-texte">YW</span></div>
-      <div class="chargement-barre"><div class="chargement-remplissage"></div></div>
-      <p class="chargement-texte">Chargement <span></span><span></span><span></span></p>
+  <!-- Loading screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo"><span class="gradient-text">YW</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Chargement <span></span><span></span><span></span></p>
     </div>
   </div>
 
-  <!-- Fond animé -->
-  <div class="fond-anime" aria-hidden="true">
-    <div class="tache tache-1"></div>
-    <div class="tache tache-2"></div>
-    <div class="tache tache-3"></div>
+  <!-- Animated background -->
+  <div class="animated-background" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <header class="entete" id="top">
-    <div class="conteneur entete-contenu">
-      <a class="logo" href="index.html"><h2 class="apparait retard-1">Yassine<span class="degrade-texte">Web</span></h2></a>
-      <button class="menu-bouton" id="menu-bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><h2 class="reveal delay-1">Yassine<span class="gradient-text">Web</span></h2></a>
       <nav class="menu" id="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="competences.html">Compétences</a></li>
-          <li><a href="realisations.html" class="actif" aria-current="page">Réalisations</a></li>
+          <li><a href="realisations.html" class="active" aria-current="page">Réalisations</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <div class="preferences">
-        <button class="preference-bouton" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
-        <select class="language-select" id="language-select" aria-label="Select language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-          <option value="ar">AR</option>
-        </select>
+      <div class="header-actions">
+        <div class="preferences">
+          <button class="preference-button" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☀</span></button>
+          <select class="language-select" id="language-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+        <button class="menu-button" id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="conteneur">
+  <main class="container">
 
-    <div class="titre-page apparait">
-      <h1><span class="degrade-texte">Réalisations</span></h1>
+    <div class="page-title reveal">
+      <h1><span class="gradient-text">Réalisations</span></h1>
       <p>Mes projets : ce que j'ai construit, pourquoi et avec quels outils.</p>
     </div>
 
-    <!-- TODO : vérifie les technologies et les dates, ajoute des liens si tes projets sont en ligne -->
-    <div class="section grille">
-        <article class="carte apparait retard-1">
-          <div class="carte-image"><img src="images/projet-portfolio.svg" alt="Illustration d'une fenêtre de site web avec titre, texte et trois blocs colorés" width="640" height="360"></div>
-          <div class="carte-corps">
+    <!-- TODO: check the technologies and dates, add links if your projects are online -->
+    <div class="section grid">
+        <article class="card reveal delay-1">
+          <div class="card-image"><img src="images/projet-portfolio.svg" alt="Illustration d'une fenêtre de site web avec titre, texte et trois blocs colorés" width="640" height="360"></div>
+          <div class="card-body">
             <h3>Portfolio personnel</h3>
             <div class="details">
               <p><strong>Contexte :</strong> Projet de cours de développement web.</p>
@@ -76,9 +78,9 @@
             <p>Date : 2026</p>
           </div>
         </article>
-        <article class="carte apparait retard-2">
-          <div class="carte-image"><img src="images/projet-boutique.svg" alt="Illustration d'une boutique en ligne avec trois produits et boutons" width="640" height="360"></div>
-          <div class="carte-corps">
+        <article class="card reveal delay-2">
+          <div class="card-image"><img src="images/projet-boutique.svg" alt="Illustration d'une boutique en ligne avec trois produits et boutons" width="640" height="360"></div>
+          <div class="card-body">
             <h3>Boutique e-commerce</h3>
             <div class="details">
               <p><strong>Contexte :</strong> Projet personnel pour apprendre.</p>
@@ -89,9 +91,9 @@
             <p>Date : 2026</p>
           </div>
         </article>
-        <article class="carte apparait retard-1">
-          <div class="carte-image"><img src="images/projet-etude-ia.svg" alt="Illustration d'une conversation avec une intelligence artificielle" width="640" height="360"></div>
-          <div class="carte-corps">
+        <article class="card reveal delay-1">
+          <div class="card-image"><img src="images/projet-etude-ia.svg" alt="Illustration d'une conversation avec une intelligence artificielle" width="640" height="360"></div>
+          <div class="card-body">
             <h3>To Do List</h3>
             <div class="details">
               <p><strong>Contexte :</strong> Besoin d'une application simple pour organiser les tâches quotidiennes.</p>
@@ -102,9 +104,9 @@
             <p>Date : 2026</p>
           </div>
         </article>
-        <article class="carte apparait retard-2">
-          <div class="carte-image"><img src="images/projet-crud.svg" alt="Illustration d'un tableau de données avec boutons pour modifier et supprimer" width="640" height="360"></div>
-          <div class="carte-corps">
+        <article class="card reveal delay-2">
+          <div class="card-image"><img src="images/projet-crud.svg" alt="Illustration d'un tableau de données avec boutons pour modifier et supprimer" width="640" height="360"></div>
+          <div class="card-body">
             <h3>Application CRUD</h3>
             <div class="details">
               <p><strong>Contexte :</strong> Projet pour apprendre la gestion de données.</p>
@@ -118,10 +120,10 @@
     </div>
   </main>
 
-  <footer class="pied">
-    <div class="conteneur pied-contenu">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <p>&copy; 2026 Yassine Wederni</p>
-      <!-- TODO : remplace ces liens par tes vrais profils -->
+      <!-- TODO: replace these links with your real profiles -->
       <ul>
         <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
